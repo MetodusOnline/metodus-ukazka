@@ -1,17 +1,14 @@
 # Živé ukázky – samostatné nasazení
 
-Jedna stránka se sedmi živými ukázkami výukových aplikací. Nasazuje se
-**mimo Metodus**, do vlastního repozitáře a vlastního GitHub Pages, aby
-odmazávání adresního řádku nevedlo na Metodus:
+Jedna stránka se sedmi živými ukázkami výukových aplikací, nasazená zvlášť
+do vlastního repozitáře a vlastního GitHub Pages. Z ukázky vede jediný odkaz
+ven – tlačítka „Otevřít Metodus“ v úvodu a v závěru:
 
 ```
 https://metodusonline.github.io/metodus-ukazka/   ← ukázka
-https://metodusonline.github.io/                  ← 404, odtud se nikam nedostaneš
+https://metodusonline.github.io/metodus/          ← Metodus (odkaz z ukázky)
+https://metodusonline.github.io/                  ← 404
 ```
-
-(Metodus běží na `metodusonline.github.io/metodus/`. Tu cestu nemá návštěvník
-ukázky jak uhodnout. Repozitáře na profilu GitHubu ale veřejné zůstávají – kdo bude cíleně
-hledat, najde je; tohle řeší až vlastní doména.)
 
 ## Jak se stránka aktualizuje
 
@@ -29,8 +26,8 @@ git add -A && git commit -m "Aktualizace ukázky" && git push
 
 `aktualizuj.sh` ze zdroje vypustí odkazy na `podpis.js` a `apps.js`, vloží
 favikonu jako data URI a upraví `<title>` i popis tak, aby nevybízely
-k hledání nadřazeného webu. Na konci zkontroluje, že v souboru nezůstal
-jediný odkaz ven – jinak skončí chybou. Stránka je pak opravdu jeden soubor:
+k hledání nadřazeného webu. Na konci zkontroluje, že jediný odkaz ven je ten
+na Metodus (seznam `POVOLENE`) a že tam opravdu je – jinak skončí chybou. Stránka je pak opravdu jeden soubor:
 model buňky i všechny ukázky jsou uvnitř.
 
 ## První nasazení

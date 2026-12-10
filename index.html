@@ -10,7 +10,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Živé ukázky – výuka v prohlížeči</title>
-  <meta name="description" content="Živé ukázky výukových aplikací: interaktivní periodická tabulka, gravitační hřiště, aerodynamický tunel, stavba buňky, graf funkce a procvičování – vše živé přímo na stránce.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metodus">
+  <meta property="og:title" content="Metodus – živé ukázky">
+  <meta property="og:description" content="Živé ukázky výukových aplikací: interaktivní periodická tabulka, gravitační hřiště, aerodynamický tunel, stavba buňky, graf funkce a procvičování – vše živé přímo na stránce.">
+  <meta property="og:image" content="https://metodusonline.github.io/metodus/nahled-sdileni.jpg">
+  <meta name="description" content="Ukázková stránka Metodusu: interaktivní periodická tabulka, gravitační hřiště, aerodynamický tunel, stavba buňky, graf funkce a procvičování – vše živé přímo na stránce.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMCIgZmlsbD0iIzJmNmZjZSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4LjMyLDQ5LjY0MjUpIHNjYWxlKDAuMDA3MjMwNTMsLTAuMDA3MjMwNTMpIiBmaWxsPSIjZmZmIj4KPHBhdGggZD0iTTU5MTEgNDgyNCBjLTcwOCAtMjM5IC0xMzg5IC01ODQgLTE4NzYgLTk1MCAtMzUyIC0yNjQgLTU0NyAtNDg1IC03MzggLTgzNSAtMjIgLTQwIC0yMCAtNDIgLTkyIDkxIC0xODIgMzM1IC01NjYgNjk1IC0xMDY3IDk5OSAtNDI4IDI1OSAtMTExNyA1NjkgLTE1ODIgNzEwIC0yMjUgNjkgLTQ1OSAtNDkgLTUyNiAtMjY2IC0zMyAtMTA5IC0zMSAtNDM5NyAzIC00NDYzIDM5IC03OCAxMzIgLTEyMSAyMTUgLTEwMCAyNDcgNjIgNDc0IDI5NiA1NTggNTc1IDE3IDU2IDE4IDE1MyAyMSAxNjM1IDEgODY2IDIgMTU4OCAzIDE2MDQgMCA0MCAzMyAzNCAyODUgLTUwIDk3NiAtMzI0IDE1OTYgLTc1MyAxODEwIC0xMjU0IDExNyAtMjc0IDExNyAtMjc2IDEyNCAtMTE3MCA3IC04MzcgMiAtNzg0IDcxIC04NDMgMTExIC05NSAyOTcgLTY2IDM2MyA1NiAyMiA0MiAyMiA0MiAyOCA4MTcgNSA3NDEgNiA3NzkgMjYgODY1IDEyNCA1MjkgNDg5IDkxMCAxMjAwIDEyNTIgMzU0IDE2OSA5NjIgMzg3IDk4NCAzNTEgNSAtNyA5IC03MjcgOSAtMTU5OSAwIC0xNTg3IDAgLTE1ODcgMjUgLTE2NzMgNDUgLTE1NSAxMTUgLTI2NyAyMzggLTM4MiAyMjMgLTIwOCA0NDggLTIzOCA1MzEgLTcyIDI2IDUyIDI2IDUyIDI2IDIyMDQgMCAxNTI5IC0zIDIxNjggLTExIDIyMDYgLTQxIDE5OSAtMjE5IDM0OCAtNDEzIDM0OCAtMzUgMCAtMTAyIC0xNyAtMjE1IC01NnoiLz4KPC9nPgo8L3N2Zz4K">
   <script>
     /* Volba motivu jen pro tuhle stránku – čte se ještě před vykreslením,
@@ -446,6 +451,9 @@
     }
     .zaver h2 { font-size: 1.2rem; margin-bottom: 8px; }
     .zaver p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; max-width: 640px; }
+    .zaver .tlacitka { margin-top: 16px; }
+    /* Odkazy na celý Metodus – jen v samostatném nasazení (viz skript níž). */
+    [data-plny-web][hidden] { display: none !important; }
     .pata { color: var(--text-faint); font-size: 0.79rem; line-height: 1.6; padding: 16px 0 40px; }
     .pata a { color: var(--text-muted); }
     .skryto { display: none !important; }
@@ -467,6 +475,7 @@
     <div class="tlacitka">
       <a class="hlavni" href="#grav">🪐 Skočit na první ukázku</a>
       <a href="#test">🖨️ Vyrobit test</a>
+      <a href="https://metodusonline.github.io/metodus/" data-plny-web hidden>🎓 Otevřít Metodus</a>
       <button type="button" id="btnTema" title="Přepnout světlý / tmavý režim">🌙 Motiv</button>
     </div>
   </div>
@@ -678,6 +687,9 @@
       elementy, periodická tabulka má popisy a kvíz, tunel počítá odpor tvaru, buňka má i živočišnou
       variantu a fotografii modelu, generátor listů má přes sto témat, záhlaví se školou a tisk
       řešení na zvláštní stránce. A vedle nich je ještě celá osnova od první do deváté třídy.</p>
+    <div class="tlacitka" data-plny-web hidden>
+      <a class="hlavni" href="https://metodusonline.github.io/metodus/">🎓 Otevřít Metodus – všechny aplikace</a>
+    </div>
   </section>
 
   <p class="pata">
@@ -691,9 +703,11 @@
 /* ============================================================
    Metodus – živé ukázky.
 
-   Stránka je čistě ukázková a záměrně nikam neodkazuje – ani do Metodusu,
-   ani na nadřazený web. Běží stejně uvnitř rozcestníku (iframe), samostatně
-   ve složce Metodusu i vytržená jinam jako jediný soubor.
+   Stránka je čistě ukázková. Jediný odkaz ven vede na celý Metodus
+   (prvky s `data-plny-web`) a ukazuje se jen v samostatném nasazení –
+   uvnitř Metodusu by byl zbytečný, návštěvník už tam je. Běží stejně uvnitř
+   rozcestníku (iframe), samostatně ve složce Metodusu i vytržená jinam
+   jako jediný soubor.
 
    Jediné, co se podle prostředí liší, jsou čísla v hlavičce: berou se
    z katalogu `apps.js`, a když se katalog nenačte, blok se odstraní.
@@ -724,6 +738,7 @@ if (vMetodusu) {
   $('cisla').remove();
   $('zaverText').textContent = 'Plné verze těchto aplikací i celá osnova od první do deváté '
     + 'třídy jsou ve výukovém webu Metodus.';
+  document.querySelectorAll('[data-plny-web]').forEach(e => { e.hidden = false; });
 }
 
 /* ---- Podpis pro samostatně poslaný soubor ----------------------------

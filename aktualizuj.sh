@@ -2,8 +2,8 @@
 # Vyrobí samostatnou verzi ukázkové stránky pro vlastní GitHub Pages.
 #
 # Zdroj je jediný: obsah/predstaveni.html v repozitáři Metodusu. Tenhle
-# skript z něj udělá index.html, ve kterém nezůstane ani jeden odkaz ven ze
-# souboru — to je celý smysl samostatného nasazení. Konkrétně:
+# skript z něj udělá index.html, ze kterého vede ven jediný odkaz – na celý
+# Metodus (POVOLENE níž); nic jiného soubor nenačítá ani neodkazuje. Konkrétně:
 #   • podpis.js a apps.js se vypustí (stránka si podpis dopíše sama do patičky
 #     a bez katalogu skryje čísla v hlavičce — tohle umí odjakživa),
 #   • favikona se vloží jako data URI, aby v záložce nechyběla,
@@ -58,8 +58,14 @@ s = s.replace('<!DOCTYPE html>\n',
 
 open('index.html', 'w', encoding='utf-8').write(s)
 
-zbyle = [c for c in re.findall(r'(?:src|href)="([^"#]+)"', s) if not c.startswith('data:')]
+POVOLENE = {'https://metodusonline.github.io/metodus/'}   # odkaz na celý Metodus
+odkazy = [c for c in re.findall(r'(?:src|href)="([^"#]+)"', s) if not c.startswith('data:')]
+zbyle = [c for c in odkazy if c not in POVOLENE]
 if zbyle:
     raise SystemExit('✘ V index.html zůstal odkaz ven: ' + ', '.join(zbyle))
-print('✔ index.html vyroben, %.0f kB, žádný odkaz ven ze souboru' % (len(s.encode()) / 1024))
+if not any(c in POVOLENE for c in odkazy):
+    raise SystemExit('✘ V index.html chybí odkaz na Metodus – zkontroluj zdroj.')
+if re.search(r'<script[^>]+src=', s):
+    raise SystemExit('✘ V index.html zůstal externí skript.')
+print('✔ index.html vyroben, %.0f kB, ven vede jen odkaz na Metodus' % (len(s.encode()) / 1024))
 PY
